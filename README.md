@@ -65,4 +65,4 @@ npm run db:seed
 
 The schema stores only the necessary student fields requested in the specification. Scheduling uses internal IDs instead of names whenever lessons are generated and scored.
 
-Developed by OpenERA | An Open-Source Initiative by MIXERA
+Developed by OpenERA | An Open-Source Initiative by MIXERA Lino V.
