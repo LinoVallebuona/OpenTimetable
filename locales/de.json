@@ -1,0 +1,139 @@
+{
+  "app": {
+    "title": "OpenTimetable",
+    "subtitle": "Datenschutzkonforme Stundenpläne für Schulen"
+  },
+  "nav": {
+    "dashboard": "Dashboard",
+    "students": "Schüler:innen",
+    "teachers": "Lehrkräfte",
+    "subjects": "Fächer",
+    "courses": "Klassen / Kurse",
+    "rules": "Regeln",
+    "generator": "Stundenplan-Generator",
+    "results": "Ergebnisse"
+  },
+  "auth": {
+    "signIn": "Anmelden",
+    "signingIn": "Anmeldung läuft…",
+    "email": "E-Mail",
+    "password": "Passwort",
+    "demoHint": "Demo-Zugangsdaten sind im README dokumentiert.",
+    "logout": "Abmelden"
+  },
+  "common": {
+    "save": "Speichern",
+    "create": "Erstellen",
+    "edit": "Bearbeiten",
+    "delete": "Löschen",
+    "cancel": "Abbrechen",
+    "language": "Sprache",
+    "german": "Deutsch",
+    "english": "Englisch",
+    "loading": "Lädt…",
+    "actions": "Aktionen",
+    "name": "Name",
+    "search": "Suchen",
+    "exportCsv": "CSV exportieren",
+    "exportJson": "JSON exportieren",
+    "exportPdf": "PDF exportieren",
+    "status": "Status",
+    "createdAt": "Erstellt am"
+  },
+  "dashboard": {
+    "title": "Schulübersicht",
+    "students": "Schüler:innen",
+    "teachers": "Lehrkräfte",
+    "subjects": "Fächer",
+    "rules": "Aktive Regeln",
+    "latestGeneration": "Letzte Generierung",
+    "audit": "Audit-Protokoll"
+  },
+  "students": {
+    "title": "Schülerverwaltung",
+    "firstName": "Vorname",
+    "lastName": "Nachname",
+    "gradeLevel": "Jahrgang",
+    "className": "Klasse",
+    "courses": "Kurse",
+    "languageChoice": "Sprachwahl",
+    "religionCourse": "Religionskurs",
+    "electives": "Wahlfächer",
+    "create": "Schüler:in anlegen"
+  },
+  "teachers": {
+    "title": "Lehrkräfte",
+    "abbreviation": "Kürzel",
+    "subjects": "Unterrichtsfächer",
+    "maxHoursWeek": "Max. Stunden / Woche",
+    "availableDays": "Verfügbare Tage"
+  },
+  "subjects": {
+    "title": "Fächer",
+    "abbreviation": "Kürzel",
+    "hoursPerWeek": "Stunden pro Woche",
+    "blockPreference": "Blockpräferenz",
+    "allowedTeachers": "Zulässige Lehrkräfte"
+  },
+  "courses": {
+    "title": "Klassen und Kurse",
+    "classSystem": "Unter-/Mittelstufe",
+    "upperSchool": "Oberstufe",
+    "weeklyHours": "Wochenstunden"
+  },
+  "rules": {
+    "title": "Regelwerk",
+    "ruleName": "Regelname",
+    "ruleType": "Regeltyp",
+    "priority": "Priorität",
+    "fixedBlock": "Fester Zeitblock",
+    "global": "Globale Regel",
+    "freePeriod": "Freistunden-Regel",
+    "dailyLimit": "Tagesgrenzen",
+    "teacherConstraint": "Lehrkraft-Regel",
+    "blockScheduling": "Blockunterricht"
+  },
+  "generator": {
+    "title": "Generator",
+    "description": "Erzeuge optimierte Stundenpläne mit Konfliktprüfung, Blockpräferenzen und Tagesgrenzen.",
+    "generate": "Stundenplan generieren",
+    "score": "Score",
+    "unassigned": "Nicht zugewiesene Einheiten"
+  },
+  "results": {
+    "title": "Ergebnisse",
+    "studentView": "Schüleransicht",
+    "teacherView": "Lehrkraftansicht",
+    "classView": "Klassenansicht",
+    "tableView": "Tabellenansicht",
+    "published": "Veröffentlicht",
+    "day": "Tag",
+    "period": "Stunde",
+    "course": "Kurs",
+    "teacher": "Lehrkraft",
+    "class": "Klasse",
+    "room": "Raum",
+    "mixedCourses": "Gemischte Kurse",
+    "emptyCell": "Kein Unterricht",
+    "timeRange": "Stunde {{start}}–{{end}}"
+  },
+  "weekdays": {
+    "MONDAY": "Montag",
+    "TUESDAY": "Dienstag",
+    "WEDNESDAY": "Mittwoch",
+    "THURSDAY": "Donnerstag",
+    "FRIDAY": "Freitag"
+  },
+  "privacy": {
+    "dataProtection": "Datenschutz",
+    "deletion": "Löschfunktion",
+    "auditLog": "Audit-Log",
+    "export": "Datenexport"
+  },
+  "religion": {
+    "CATHOLIC": "Katholisch",
+    "PROTESTANT": "Evangelisch",
+    "OTHER": "Sonstiges"
+  }
+}
+

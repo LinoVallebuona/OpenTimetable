@@ -1,0 +1,139 @@
+{
+  "app": {
+    "title": "OpenTimetable",
+    "subtitle": "Privacy-first timetable generation for schools"
+  },
+  "nav": {
+    "dashboard": "Dashboard",
+    "students": "Students",
+    "teachers": "Teachers",
+    "subjects": "Subjects",
+    "courses": "Classes / Courses",
+    "rules": "Rules",
+    "generator": "Timetable Generator",
+    "results": "Results"
+  },
+  "auth": {
+    "signIn": "Sign in",
+    "signingIn": "Signing in…",
+    "email": "Email",
+    "password": "Password",
+    "demoHint": "Demo credentials are documented in the README.",
+    "logout": "Sign out"
+  },
+  "common": {
+    "save": "Save",
+    "create": "Create",
+    "edit": "Edit",
+    "delete": "Delete",
+    "cancel": "Cancel",
+    "language": "Language",
+    "german": "German",
+    "english": "English",
+    "loading": "Loading…",
+    "actions": "Actions",
+    "name": "Name",
+    "search": "Search",
+    "exportCsv": "Export CSV",
+    "exportJson": "Export JSON",
+    "exportPdf": "Export PDF",
+    "status": "Status",
+    "createdAt": "Created at"
+  },
+  "dashboard": {
+    "title": "School overview",
+    "students": "Students",
+    "teachers": "Teachers",
+    "subjects": "Subjects",
+    "rules": "Active rules",
+    "latestGeneration": "Latest generation",
+    "audit": "Audit log"
+  },
+  "students": {
+    "title": "Student management",
+    "firstName": "First name",
+    "lastName": "Last name",
+    "gradeLevel": "Grade level",
+    "className": "Class",
+    "courses": "Courses",
+    "languageChoice": "Language choice",
+    "religionCourse": "Religion course",
+    "electives": "Electives",
+    "create": "Create student"
+  },
+  "teachers": {
+    "title": "Teachers",
+    "abbreviation": "Abbreviation",
+    "subjects": "Subjects",
+    "maxHoursWeek": "Max hours / week",
+    "availableDays": "Available days"
+  },
+  "subjects": {
+    "title": "Subjects",
+    "abbreviation": "Abbreviation",
+    "hoursPerWeek": "Hours per week",
+    "blockPreference": "Block preference",
+    "allowedTeachers": "Allowed teachers"
+  },
+  "courses": {
+    "title": "Classes and courses",
+    "classSystem": "Lower / middle school",
+    "upperSchool": "Upper school",
+    "weeklyHours": "Weekly hours"
+  },
+  "rules": {
+    "title": "Rule system",
+    "ruleName": "Rule name",
+    "ruleType": "Rule type",
+    "priority": "Priority",
+    "fixedBlock": "Fixed time block",
+    "global": "Global rule",
+    "freePeriod": "Free period rule",
+    "dailyLimit": "Daily limits",
+    "teacherConstraint": "Teacher constraint",
+    "blockScheduling": "Block scheduling"
+  },
+  "generator": {
+    "title": "Generator",
+    "description": "Generate optimized timetables with conflict checks, block preferences and daily limits.",
+    "generate": "Generate timetable",
+    "score": "Score",
+    "unassigned": "Unassigned sessions"
+  },
+  "results": {
+    "title": "Results",
+    "studentView": "Student view",
+    "teacherView": "Teacher view",
+    "classView": "Class view",
+    "tableView": "Table view",
+    "published": "Published",
+    "day": "Day",
+    "period": "Period",
+    "course": "Course",
+    "teacher": "Teacher",
+    "class": "Class",
+    "room": "Room",
+    "mixedCourses": "Mixed courses",
+    "emptyCell": "No lesson",
+    "timeRange": "Period {{start}}–{{end}}"
+  },
+  "weekdays": {
+    "MONDAY": "Monday",
+    "TUESDAY": "Tuesday",
+    "WEDNESDAY": "Wednesday",
+    "THURSDAY": "Thursday",
+    "FRIDAY": "Friday"
+  },
+  "privacy": {
+    "dataProtection": "Data protection",
+    "deletion": "Deletion",
+    "auditLog": "Audit log",
+    "export": "Data export"
+  },
+  "religion": {
+    "CATHOLIC": "Catholic",
+    "PROTESTANT": "Protestant",
+    "OTHER": "Other"
+  }
+}
+

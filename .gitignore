@@ -1,0 +1,14 @@
+node_modules
+.DS_Store
+.env
+.env.*
+!.env.example
+coverage
+.tmp
+dist
+build
+apps/api/generated
+apps/api/prisma/dev.db
+apps/api/prisma/dev.db-journal
+*.tsbuildinfo
+

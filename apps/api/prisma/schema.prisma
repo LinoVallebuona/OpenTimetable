@@ -1,0 +1,370 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum LanguageChoice {
+  DE
+  EN
+}
+
+enum ReligionCourse {
+  CATHOLIC
+  PROTESTANT
+  OTHER
+}
+
+enum GradeBand {
+  LOWER
+  MIDDLE
+  UPPER
+}
+
+enum UserRole {
+  ADMIN
+  STAFF
+}
+
+enum RuleType {
+  AG_BLOCK
+  NO_FREE_PERIODS
+  REQUIRED_FIRST_PERIOD
+  MAX_LESSONS_PER_DAY
+  MIN_LESSONS_PER_DAY
+  BLOCK_PREFERENCE
+  FIXED_TIMESLOT
+  TEACHER_UNAVAILABLE
+  MAX_SUBJECTS_PER_DAY
+}
+
+enum RuleTargetType {
+  SCHOOL
+  GRADE
+  CLASS
+  COURSE
+  TEACHER
+  SUBJECT
+}
+
+enum ExportFormat {
+  CSV
+  JSON
+  PDF
+}
+
+enum AuditAction {
+  CREATE
+  UPDATE
+  DELETE
+  EXPORT
+  GENERATE
+  LOGIN
+  UPDATE_SETTINGS
+}
+
+enum TimetableStatus {
+  DRAFT
+  PUBLISHED
+  ARCHIVED
+}
+
+model School {
+  id               String          @id @default(uuid()) @db.Uuid
+  name             String
+  code             String          @unique
+  defaultLanguage  LanguageChoice  @default(DE)
+  createdAt        DateTime        @default(now())
+  updatedAt        DateTime        @updatedAt
+  users            User[]
+  students         Student[]
+  teachers         Teacher[]
+  subjects         Subject[]
+  classGroups      ClassGroup[]
+  courses          Course[]
+  rooms            Room[]
+  rules            Rule[]
+  schoolSettings   SchoolSetting?
+  timetables       Timetable[]
+  auditLogs        AuditLog[]
+  exportJobs       DataExportJob[]
+}
+
+model User {
+  id                String          @id @default(uuid()) @db.Uuid
+  schoolId          String          @db.Uuid
+  email             String          @unique
+  passwordHash      String
+  role              UserRole
+  displayName       String
+  preferredLanguage LanguageChoice  @default(DE)
+  createdAt         DateTime        @default(now())
+  updatedAt         DateTime        @updatedAt
+  school            School          @relation(fields: [schoolId], references: [id], onDelete: Cascade)
+  teacherProfile    Teacher?
+  auditLogs         AuditLog[]
+  exportJobs        DataExportJob[]
+  generatedTables   Timetable[]
+}
+
+model Student {
+  id               String           @id @default(uuid()) @db.Uuid
+  schoolId         String           @db.Uuid
+  firstName        String
+  lastName         String
+  gradeLevel       Int
+  classGroupId     String?          @db.Uuid
+  languageChoice   LanguageChoice   @default(DE)
+  religionCourse   ReligionCourse   @default(OTHER)
+  electiveCourses  Json             @default("[]")
+  createdAt        DateTime         @default(now())
+  updatedAt        DateTime         @updatedAt
+  school           School           @relation(fields: [schoolId], references: [id], onDelete: Cascade)
+  classGroup       ClassGroup?      @relation(fields: [classGroupId], references: [id], onDelete: SetNull)
+  enrollments      StudentCourseEnrollment[]
+}
+
+model Teacher {
+  id               String         @id @default(uuid()) @db.Uuid
+  schoolId         String         @db.Uuid
+  userId           String?        @unique @db.Uuid
+  name             String
+  abbreviation     String
+  maxHoursPerWeek  Int
+  maxHoursPerDay   Int
+  availableDays    Json
+  createdAt        DateTime       @default(now())
+  updatedAt        DateTime       @updatedAt
+  school           School         @relation(fields: [schoolId], references: [id], onDelete: Cascade)
+  user             User?          @relation(fields: [userId], references: [id], onDelete: SetNull)
+  subjectLinks     SubjectTeacher[]
+  courseLinks      CourseTeacher[]
+  lessons          Lesson[]
+
+  @@unique([schoolId, abbreviation])
+}
+
+model Subject {
+  id                 String          @id @default(uuid()) @db.Uuid
+  schoolId           String          @db.Uuid
+  name               String
+  abbreviation       String
+  hoursPerWeek       Int
+  blockPreference    Boolean         @default(false)
+  preferredBlockSize Int             @default(1)
+  createdAt          DateTime        @default(now())
+  updatedAt          DateTime        @updatedAt
+  school             School          @relation(fields: [schoolId], references: [id], onDelete: Cascade)
+  teacherLinks       SubjectTeacher[]
+  courses            Course[]
+
+  @@unique([schoolId, abbreviation])
+}
+
+model SubjectTeacher {
+  id        String   @id @default(uuid()) @db.Uuid
+  subjectId String   @db.Uuid
+  teacherId String   @db.Uuid
+  subject   Subject  @relation(fields: [subjectId], references: [id], onDelete: Cascade)
+  teacher   Teacher  @relation(fields: [teacherId], references: [id], onDelete: Cascade)
+
+  @@unique([subjectId, teacherId])
+}
+
+model ClassGroup {
+  id          String      @id @default(uuid()) @db.Uuid
+  schoolId    String      @db.Uuid
+  name        String
+  gradeLevel  Int
+  gradeBand   GradeBand
+  fixedClass  Boolean     @default(true)
+  createdAt   DateTime    @default(now())
+  updatedAt   DateTime    @updatedAt
+  school      School      @relation(fields: [schoolId], references: [id], onDelete: Cascade)
+  students    Student[]
+  courses     Course[]
+  lessons     Lesson[]
+
+  @@unique([schoolId, name])
+}
+
+model Room {
+  id          String      @id @default(uuid()) @db.Uuid
+  schoolId    String      @db.Uuid
+  name        String
+  capacity    Int?
+  building    String?
+  isOptional  Boolean     @default(true)
+  createdAt   DateTime    @default(now())
+  updatedAt   DateTime    @updatedAt
+  school      School      @relation(fields: [schoolId], references: [id], onDelete: Cascade)
+  courses     Course[]
+  lessons     Lesson[]
+
+  @@unique([schoolId, name])
+}
+
+model Course {
+  id                 String                    @id @default(uuid()) @db.Uuid
+  schoolId           String                    @db.Uuid
+  subjectId          String                    @db.Uuid
+  classGroupId       String?                   @db.Uuid
+  roomId             String?                   @db.Uuid
+  name               String
+  abbreviation       String
+  gradeBand          GradeBand
+  gradeLevel         Int
+  isUpperSchoolCourse Boolean                  @default(false)
+  weeklyHours        Int
+  preferredBlockSize Int                       @default(1)
+  requiresRoom       Boolean                   @default(false)
+  createdAt          DateTime                  @default(now())
+  updatedAt          DateTime                  @updatedAt
+  school             School                    @relation(fields: [schoolId], references: [id], onDelete: Cascade)
+  subject            Subject                   @relation(fields: [subjectId], references: [id], onDelete: Cascade)
+  classGroup         ClassGroup?               @relation(fields: [classGroupId], references: [id], onDelete: SetNull)
+  room               Room?                     @relation(fields: [roomId], references: [id], onDelete: SetNull)
+  teacherLinks       CourseTeacher[]
+  enrollments        StudentCourseEnrollment[]
+  lessons            Lesson[]
+
+  @@unique([schoolId, abbreviation])
+}
+
+model CourseTeacher {
+  id        String   @id @default(uuid()) @db.Uuid
+  courseId  String   @db.Uuid
+  teacherId String   @db.Uuid
+  isPrimary Boolean  @default(true)
+  course    Course   @relation(fields: [courseId], references: [id], onDelete: Cascade)
+  teacher   Teacher  @relation(fields: [teacherId], references: [id], onDelete: Cascade)
+
+  @@unique([courseId, teacherId])
+}
+
+model StudentCourseEnrollment {
+  id        String   @id @default(uuid()) @db.Uuid
+  studentId String   @db.Uuid
+  courseId  String   @db.Uuid
+  student   Student  @relation(fields: [studentId], references: [id], onDelete: Cascade)
+  course    Course   @relation(fields: [courseId], references: [id], onDelete: Cascade)
+
+  @@unique([studentId, courseId])
+}
+
+model Rule {
+  id          String          @id @default(uuid()) @db.Uuid
+  schoolId    String          @db.Uuid
+  name        String
+  description String?
+  type        RuleType
+  priority    Int             @default(50)
+  enabled     Boolean         @default(true)
+  createdAt   DateTime        @default(now())
+  updatedAt   DateTime        @updatedAt
+  school      School          @relation(fields: [schoolId], references: [id], onDelete: Cascade)
+  targets     RuleTarget[]
+  parameters  RuleParameter[]
+}
+
+model RuleTarget {
+  id          String         @id @default(uuid()) @db.Uuid
+  ruleId      String         @db.Uuid
+  targetType  RuleTargetType
+  targetId    String?
+  targetKey   String?
+  label       String?
+  createdAt   DateTime       @default(now())
+  rule        Rule           @relation(fields: [ruleId], references: [id], onDelete: Cascade)
+
+  @@index([ruleId])
+  @@index([targetType, targetId])
+  @@index([targetType, targetKey])
+}
+
+model RuleParameter {
+  id         String   @id @default(uuid()) @db.Uuid
+  ruleId     String   @db.Uuid
+  key        String
+  value      String
+  createdAt  DateTime @default(now())
+  rule       Rule     @relation(fields: [ruleId], references: [id], onDelete: Cascade)
+
+  @@index([ruleId])
+  @@unique([ruleId, key])
+}
+
+model SchoolSetting {
+  id                   String   @id @default(uuid()) @db.Uuid
+  schoolId             String   @unique @db.Uuid
+  lessonLengthMinutes  Int      @default(45)
+  breakLengthMinutes   Int      @default(10)
+  fiveMinuteBreaks     Boolean  @default(false)
+  periodsPerDay        Int      @default(8)
+  schoolDays           Json
+  school               School   @relation(fields: [schoolId], references: [id], onDelete: Cascade)
+}
+
+model Timetable {
+  id               String           @id @default(uuid()) @db.Uuid
+  schoolId         String           @db.Uuid
+  generatedById    String?          @db.Uuid
+  name             String
+  status           TimetableStatus  @default(DRAFT)
+  score            Int              @default(0)
+  diagnostics      Json             @default("[]")
+  generatedAt      DateTime         @default(now())
+  publishedAt      DateTime?
+  school           School           @relation(fields: [schoolId], references: [id], onDelete: Cascade)
+  generatedBy      User?            @relation(fields: [generatedById], references: [id], onDelete: SetNull)
+  lessons          Lesson[]
+}
+
+model Lesson {
+  id            String      @id @default(uuid()) @db.Uuid
+  timetableId   String      @db.Uuid
+  courseId      String      @db.Uuid
+  teacherId     String      @db.Uuid
+  classGroupId  String?     @db.Uuid
+  roomId        String?     @db.Uuid
+  day           String
+  startPeriod   Int
+  duration      Int
+  timetable     Timetable   @relation(fields: [timetableId], references: [id], onDelete: Cascade)
+  course        Course      @relation(fields: [courseId], references: [id], onDelete: Cascade)
+  teacher       Teacher     @relation(fields: [teacherId], references: [id], onDelete: Cascade)
+  classGroup    ClassGroup? @relation(fields: [classGroupId], references: [id], onDelete: SetNull)
+  room          Room?       @relation(fields: [roomId], references: [id], onDelete: SetNull)
+}
+
+model AuditLog {
+  id          String       @id @default(uuid()) @db.Uuid
+  schoolId    String       @db.Uuid
+  actorUserId String?      @db.Uuid
+  action      AuditAction
+  entityType  String
+  entityId    String
+  summary     String
+  changes     Json
+  createdAt   DateTime     @default(now())
+  school      School       @relation(fields: [schoolId], references: [id], onDelete: Cascade)
+  actorUser   User?        @relation(fields: [actorUserId], references: [id], onDelete: SetNull)
+}
+
+model DataExportJob {
+  id              String        @id @default(uuid()) @db.Uuid
+  schoolId        String        @db.Uuid
+  requestedById   String?       @db.Uuid
+  format          ExportFormat
+  resourceType    String
+  fileName        String
+  filters         Json          @default("{}")
+  createdAt       DateTime      @default(now())
+  completedAt     DateTime?
+  school          School        @relation(fields: [schoolId], references: [id], onDelete: Cascade)
+  requestedBy     User?         @relation(fields: [requestedById], references: [id], onDelete: SetNull)
+}
+
